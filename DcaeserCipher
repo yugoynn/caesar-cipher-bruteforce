@@ -1,0 +1,18 @@
+ciphertext = input("Enter the Caesar ciphertext: ")
+ciphertext = ciphertext.upper()
+t = len(ciphertext)
+i = 0
+
+if ciphertext[i] >= 'A' and ciphertext[i] <= 'Z':
+    for key in range(1, 26):        
+
+        print(f"{key}: ", end="")
+        for i in range(t):
+            if ciphertext[i] >= 'A' and ciphertext[i] <= 'Z':
+             plaintext = (ord(ciphertext[i]) - key - 65) % 26 + 65
+             print(chr(plaintext), end="")
+            else:
+             print(ciphertext[i], end="") 
+        print()    
+else:
+    print("Invalid value.")
